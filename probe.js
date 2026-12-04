@@ -1,19 +1,27 @@
 const EXPECTED = new Uint8Array([0x44, 0x4f, 0x00, 0xff, 0x7f]);
 const ATTEMPT_TIMEOUT_MS = 90000;
-
 export function buildProbeEndpoint(address, port) {
     const parts = address.split('.');
     if (/[^0-9.]/.test(address) || parts.length !== 4 || parts.some(part =>
         !/^(0|[1-9][0-9]{0,2})$/.test(part) || Number(part) > 255)) {
-        throw new Error('Enter a canonical private IPv4 address');
+        throw new Error('Enter a canonical private or shared IPv4 address');
     }
+
     const [a, b] = parts.map(Number);
-    if (!(a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168))) {
-        throw new Error('Only RFC 1918 private IPv4 addresses are allowed');
+
+    if (!(
+        a === 10 ||
+        (a === 172 && b >= 16 && b <= 31) ||
+        (a === 192 && b === 168) ||
+        (a === 100 && b >= 64 && b <= 127)
+    )) {
+        throw new Error('Only RFC 1918 private or RFC 6598 shared IPv4 addresses are allowed');
     }
+
     if (/[^0-9]/.test(port) || !/^[1-9][0-9]{0,4}$/.test(port) || Number(port) > 65535) {
         throw new Error('Enter an explicit port from 1 to 65535 without leading zeros');
     }
+
     return `ws://${address}:${port}/`;
 }
 

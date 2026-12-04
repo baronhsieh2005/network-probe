@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Distribu(o)cean — D1 LAN probe</title>
+    <style>
+        body { font: 16px/1.5 system-ui, sans-serif; max-width: 42rem; margin: 1.5rem auto; padding: 0 1rem; color: #e2e8f0; background: #0f172a; }
+        h1 { font-size: 1.6rem; }
+        label { display: block; margin-top: 0.75rem; }
+        input, button { box-sizing: border-box; font: inherit; padding: 0.65rem; border-radius: 0.35rem; border: 1px solid #64748b; }
+        input { width: 100%; }
+        button { margin: 0.5rem 0.25rem 0 0; cursor: pointer; }
+        button:disabled { cursor: default; opacity: 0.6; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #1e293b; padding: 0.8rem; max-height: 24rem; overflow: auto; }
+    </style>
+    <script type="module" src="./probe.js"></script>
+</head>
+<body>
+    <h1>D1 — Android LAN feasibility</h1>
+    <p>Use a trusted public HTTPS page in Android Chrome 147+ and an approved private Wi-Fi network. The echo stream is unencrypted. No simulation data is sent.</p>
+    <p>Check WebGPU separately, then connect to the Windows fixture. Allow Local Network Access if prompted. This page never connects automatically.</p>
+    <button id="gpuButton" type="button">Check WebGPU</button>
+    <button id="permissionButton" type="button">Check permission status</button>
+    <label for="hostIp">Windows private IPv4 address</label>
+    <input id="hostIp" type="text" placeholder="192.168.1.100" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal">
+    <label for="port">Echo fixture port</label>
+    <input id="port" type="text" inputmode="numeric" value="8766" autocomplete="off">
+    <button id="connectButton" type="button">Connect / retry</button>
+    <h2>Diagnostic log</h2>
+    <pre id="log" role="log" aria-live="polite">Loading probe module…</pre>
+</body>
+</html>
